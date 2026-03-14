@@ -2,6 +2,7 @@ import requests
 import xml.etree.ElementTree as ET
 import re
 import os
+import sys
 import zipfile
 import shutil
 import subprocess
@@ -100,7 +101,14 @@ def find_stepmania_exe():
 def get_stepmania_directory():
     """Find or ask for StepMania installation path"""
 
-    # Check cache first
+    # Linux: Use hardcoded path
+    if sys.platform == "linux":
+        home = os.path.expanduser("~")
+        stepmania_dir = os.path.join(home, "stepmania")
+        print(f"✅ Using Linux StepMania path: {stepmania_dir}")
+        return stepmania_dir
+
+    # Windows: Check cache first
     if os.path.exists(CACHE_FILE):
         with open(CACHE_FILE, "r") as f:
             cached_path = f.read().strip()

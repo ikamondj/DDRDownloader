@@ -93,6 +93,14 @@ def find_stepmania_exe():
     return None
 
 def get_stepmania_directory(parent):
+    # Linux: Use hardcoded path
+    if sys.platform == "linux":
+        home = os.path.expanduser("~")
+        stepmania_dir = os.path.join(home, "stepmania")
+        print(f"✅ Using Linux StepMania path: {stepmania_dir}")
+        return stepmania_dir
+
+    # Windows: Check cache first
     if os.path.exists(CACHE_FILE):
         with open(CACHE_FILE, "r") as f:
             cached_path = f.read().strip()
